@@ -1,0 +1,3 @@
+CREATE FUNCTION public.seed_cobra_examples() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.charges(user_id,client,description,amount,due,phone,paid,example) VALUES(NEW.id,'Marina Costa','Identidade visual',1200,current_date+5,'',false,true),(NEW.id,'Studio Aurora','Edição de 4 vídeos',800,current_date-6,'',false,true),(NEW.id,'Lucas Ferraz','Tradução de manual',450,current_date-15,'',true,true); RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.seed_cobra_examples() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER cobra_initial_examples AFTER INSERT ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.seed_cobra_examples();

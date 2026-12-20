@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797796632958,
+      "tag": "0000_cobra_private_collections",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797796677519,
+      "tag": "0001_private_profiles_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797796894727,
+      "tag": "0002_new_user_examples",
+      "breakpoints": true
+    }
+  ]
+}

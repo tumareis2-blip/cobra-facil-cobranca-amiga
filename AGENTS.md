@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Cobra Fácil architecture
+- Use TanStack routes for the public sales page and authenticated application; Cloud Auth plus RLS is the security boundary, not UI guards.
+- Store roles separately in user_roles; only the confirmed designated owner receives admin via the auth lifecycle trigger, so first signup cannot take ownership.
+- Keep original collection rules in src/lib/cobra.ts and test them independently; the UI edits messages without changing persisted charge data.
