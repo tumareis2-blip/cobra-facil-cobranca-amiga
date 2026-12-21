@@ -30,9 +30,10 @@ export function AccessGate({
     };
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       qc.clear();
-      void load();
+      setTimeout(() => void load(), 0);
     });
     void load();
     return () => {
@@ -56,6 +57,8 @@ export function AccessGate({
     retry: false,
   });
   async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
     const result = await supabase.auth.signOut();
     if (result.error) setError("Não foi possível sair. Tente novamente.");
     else {

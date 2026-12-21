@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { profileSchema, type Profile } from "@/lib/cobra";
+import { profileSchema, formText, type Profile } from "@/lib/cobra";
 export function ProfileForm({ profile }: { profile: Profile }) {
   const [message, setMessage] = useState("");
   const qc = useQueryClient();
@@ -30,7 +30,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         onSubmit={(e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
-          save.mutate({ name: String(f.get("name") || ""), phone: String(f.get("phone") || "") });
+          save.mutate({ name: formText(f, "name"), phone: formText(f, "phone") });
         }}
       >
         <div className="f">

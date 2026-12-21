@@ -3,6 +3,10 @@ import type { Database } from "@/integrations/supabase/types";
 export type Charge = Database["public"]["Tables"]["charges"]["Row"];
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 export const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+export function formText(form: FormData, name: string) {
+  const value = form.get(name);
+  return typeof value === "string" ? value : "";
+}
 export function localDate(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 }

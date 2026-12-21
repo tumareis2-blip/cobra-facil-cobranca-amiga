@@ -72,6 +72,7 @@ export function Dashboard({
       setError("Não foi possível atualizar suas cobranças. Confira sua conexão e tente novamente."),
   });
   const savePix = useMutation({
+    scope: { id: `pix-${userId}` },
     mutationFn: async (value: string) => {
       const result = await supabase
         .from("profiles")
@@ -82,8 +83,7 @@ export function Dashboard({
       if (result.error) throw new Error("Não foi possível salvar sua chave Pix.");
       return value.trim();
     },
-    onSuccess: async (value) => {
-      setPix(value);
+    onSuccess: async () => {
       setPixStatus("Chave Pix salva.");
       await qc.invalidateQueries({ queryKey: ["collections", userId] });
     },

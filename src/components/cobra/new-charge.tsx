@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { chargeSchema, daysFrom, parseAmount } from "@/lib/cobra";
+import { chargeSchema, daysFrom, parseAmount, formText } from "@/lib/cobra";
 import { supabase } from "@/integrations/supabase/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { z } from "zod";
@@ -27,11 +27,11 @@ export function NewCharge({ userId }: { userId: string }) {
     const form = e.currentTarget;
     const f = new FormData(form);
     const data = {
-      client: String(f.get("client") || ""),
-      description: String(f.get("description") || ""),
-      amount: parseAmount(String(f.get("amount") || "")),
+      client: formText(f, "client"),
+      description: formText(f, "description"),
+      amount: parseAmount(formText(f, "amount")),
       due,
-      phone: String(f.get("phone") || ""),
+      phone: formText(f, "phone"),
     };
     let err = "";
     let field = "";
