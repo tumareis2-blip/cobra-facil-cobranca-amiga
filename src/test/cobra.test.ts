@@ -11,6 +11,9 @@ const charge: Charge = {
   paid: false,
   example: false,
   created_at: "2026-12-20T00:00:00Z",
+  priority_score: null,
+  priority_reason: null,
+  priority_date: null,
 };
 describe("Regras originais do Cobra Fácil", () => {
   it("vencimento de hoje ainda está a vencer", () =>

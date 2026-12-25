@@ -1,0 +1,1 @@
+ALTER TABLE public.charges ADD COLUMN priority_score integer CHECK (priority_score BETWEEN 0 AND 100), ADD COLUMN priority_reason text, ADD COLUMN priority_date date;

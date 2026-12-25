@@ -50,3 +50,4 @@ Common findings:
 - Use TanStack routes for the public sales page and authenticated application; Cloud Auth plus RLS is the security boundary, not UI guards.
 - Store roles separately in user_roles; only the confirmed designated owner receives admin via the auth lifecycle trigger, so first signup cannot take ownership.
 - Keep original collection rules in src/lib/cobra.ts and test them independently; the UI edits messages without changing persisted charge data.
+- AI priority calls use authenticated server functions, caller RLS and numeric-only facts; AI returns advice, never collection actions.

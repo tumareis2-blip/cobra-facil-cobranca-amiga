@@ -7,6 +7,7 @@ import { collectionOptions } from "@/lib/cobra-data";
 import { NewCharge } from "./new-charge";
 import { ProfileForm } from "./profile";
 import { MessagePanel } from "./message";
+import { PriorityPanel } from "./priority";
 const labels = { pendente: "A vencer", atrasada: "Atrasada", paga: "Paga" };
 const filters = [
   { value: "todas", label: "Todas" },
@@ -148,7 +149,10 @@ export function Dashboard({
           <button
             className="btn small"
             disabled={change.isPending}
-            onClick={() => change.mutate({ kind: "examples" })}
+            onClick={() => {
+              if (window.confirm("Confirma apagar todas as cobranças de exemplo?"))
+                change.mutate({ kind: "examples" });
+            }}
           >
             Apagar exemplos
           </button>
@@ -237,6 +241,7 @@ export function Dashboard({
                   <span>Vence em {fmtDate(c.due)}</span>
                   {c.example && <span className="tag">exemplo</span>}
                 </div>
+                {s === "atrasada" && <PriorityPanel charge={c} today={today} />}
                 <div className="acts">
                   {!c.paid && (
                     <button
@@ -251,6 +256,14 @@ export function Dashboard({
                     className="btn small"
                     disabled={change.isPending}
                     onClick={() => {
+                      if (
+                        !window.confirm(
+                          c.paid
+                            ? "Confirma desfazer este pagamento?"
+                            : "Confirma marcar esta cobrança como paga?",
+                        )
+                      )
+                        return;
                       if (active === c.id) setActive(null);
                       change.mutate({ kind: "paid", id: c.id, paid: !c.paid });
                     }}

@@ -41,6 +41,9 @@ export type Database = {
           id: string
           paid: boolean
           phone: string
+          priority_date: string | null
+          priority_reason: string | null
+          priority_score: number | null
           user_id: string
         }
         ComputedFields: never
@@ -54,6 +57,9 @@ export type Database = {
           id?: string
           paid?: boolean
           phone?: string
+          priority_date?: string | null
+          priority_reason?: string | null
+          priority_score?: number | null
           user_id: string
         }
         Update: {
@@ -66,6 +72,9 @@ export type Database = {
           id?: string
           paid?: boolean
           phone?: string
+          priority_date?: string | null
+          priority_reason?: string | null
+          priority_score?: number | null
           user_id?: string
         }
         Relationships: []

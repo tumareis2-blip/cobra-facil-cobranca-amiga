@@ -13,6 +13,9 @@ const charge: Charge = {
   paid: false,
   example: false,
   created_at: "2026-12-20T00:00:00Z",
+  priority_score: null,
+  priority_reason: null,
+  priority_date: null,
 };
 describe("Mensagem editável", () => {
   it("atualiza Pix só enquanto o usuário não editou a mensagem", () => {

@@ -15,6 +15,7 @@ export function MessagePanel({
   const textarea = useRef<HTMLTextAreaElement>(null);
   const text = edited ?? buildMessage(charge, pix, today);
   async function copy() {
+    if (!window.confirm("Confirma copiar esta mensagem de cobrança?")) return;
     try {
       await navigator.clipboard.writeText(text);
       setCopyStatus("Mensagem copiada.");
@@ -44,6 +45,14 @@ export function MessagePanel({
         href={waLink(charge.phone, text)}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={(event) => {
+          if (
+            !window.confirm(
+              "Confirma abrir o WhatsApp com esta mensagem? Revise o destinatário e confirme o envio no WhatsApp.",
+            )
+          )
+            event.preventDefault();
+        }}
       >
         <WhatsAppIcon />
         Enviar no WhatsApp
