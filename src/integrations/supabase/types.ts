@@ -30,6 +30,22 @@ export type Database = {
         }
         Relationships: []
       }
+      blocked_emails: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
       charges: {
         Row: {
           amount: number
@@ -104,6 +120,51 @@ export type Database = {
         }
         Relationships: []
       }
+      subscriptions: {
+        Row: {
+          environment: string
+          event_at: string
+          paddle_customer_id: string
+          paddle_subscription_id: string
+          paid_until: string | null
+          price_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          environment: string
+          event_at: string
+          paddle_customer_id: string
+          paddle_subscription_id: string
+          paid_until?: string | null
+          price_id: string
+          status: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          environment?: string
+          event_at?: string
+          paddle_customer_id?: string
+          paddle_subscription_id?: string
+          paid_until?: string | null
+          price_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -152,6 +213,19 @@ export type Database = {
         Returns: boolean
       }
       is_authorized: { Args: Record<PropertyKey, never>; Returns: boolean }
+      record_subscription: {
+        Args: {
+          p_customer: string
+          p_env: string
+          p_event_at: string
+          p_id: string
+          p_paid_until: string
+          p_price: string
+          p_status: string
+          p_user: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin"
