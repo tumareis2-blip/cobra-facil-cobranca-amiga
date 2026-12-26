@@ -125,8 +125,8 @@ function Sales() {
               <ShieldCheck aria-hidden="true" />
               <h3>Suas cobranças, só suas</h3>
               <p>
-                Dados salvos na nuvem, separados por conta. O acesso ao app depende da autorização
-                do dono.
+                Dados salvos na nuvem, separados por conta. O pagamento confirmado libera o acesso
+                automaticamente, mantendo o controle do dono.
               </p>
             </article>
           </div>
@@ -140,9 +140,9 @@ function Sales() {
               recebimentos.
             </p>
             <div className="price">
-              R$ 19,90 <small>/ mês</small>
+              R$ 29,90 <small>/ mês</small>
             </div>
-            <p className="fine">Preço sugerido de lançamento. Vendas ainda não ativadas.</p>
+            <p className="fine">Assinatura mensal. Cancele a renovação quando quiser.</p>
           </div>
           <div>
             <ul>
@@ -159,13 +159,13 @@ function Sales() {
                 </li>
               ))}
             </ul>
-            <Link to="/app" className="btn primary" style={{ width: "100%" }}>
-              Criar conta para acesso autorizado <ArrowRight size={18} style={{ marginLeft: 8 }} />
+            <Link to="/assinatura" className="btn primary" style={{ width: "100%" }}>
+              Assinar por R$ 29,90/mês <ArrowRight size={18} style={{ marginLeft: 8 }} />
             </Link>
             <p className="fine">
-              Criar uma conta não libera acesso automaticamente.
+              Crie sua conta e conclua o pagamento para liberar o acesso.
               <br />
-              Nenhum pagamento é solicitado neste momento.
+              Ao cancelar, mantenha acesso até o fim do período pago.
             </p>
           </div>
         </section>
@@ -188,15 +188,16 @@ function Sales() {
           <details>
             <summary>Como consigo acesso?</summary>
             <p>
-              Crie sua conta e confirme seu e-mail. O dono precisa autorizar esse mesmo e-mail antes
-              de você usar o app.
+              Crie sua conta, confirme seu e-mail e assine o plano mensal. O pagamento confirmado
+              libera o acesso automaticamente, salvo bloqueio do dono.
             </p>
           </details>
           <details>
             <summary>O Cobra Fácil recebe pagamentos?</summary>
             <p>
               Não. Ele organiza suas cobranças e inclui sua chave Pix na mensagem. Quando receber,
-              marque a cobrança como paga. A contratação do plano ainda não está disponível.
+              marque a cobrança como paga. A assinatura mensal paga o acesso ao app; o recebimento
+              dos seus clientes continua pela sua chave Pix.
             </p>
           </details>
         </section>

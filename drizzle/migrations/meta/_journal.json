@@ -36,6 +36,13 @@
       "when": 1798247547346,
       "tag": "0004_monthly_payment_access",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798247651889,
+      "tag": "0005_subscription_optional_period",
+      "breakpoints": true
     }
   ]
 }

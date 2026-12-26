@@ -217,9 +217,9 @@ export type Database = {
         Args: {
           p_customer: string
           p_env: string
-          p_event_at: string
+          p_event_at?: string
           p_id: string
-          p_paid_until: string
+          p_paid_until?: string
           p_price: string
           p_status: string
           p_user: string

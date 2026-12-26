@@ -10,9 +10,11 @@ import { z } from "zod";
 export function AccessGate({
   children,
   adminOnly = false,
+  signedInOnly = false,
 }: {
   children: (user: User, admin: boolean) => ReactNode;
   adminOnly?: boolean;
+  signedInOnly?: boolean;
 }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
@@ -101,7 +103,7 @@ export function AccessGate({
         </section>
       </main>
     );
-  if (!access.data.allowed || (adminOnly && !access.data.admin))
+  if ((!signedInOnly && !access.data.allowed) || (adminOnly && !access.data.admin))
     return (
       <main className="wrap auth-wrap">
         <section className="card">
@@ -109,9 +111,14 @@ export function AccessGate({
           <p className="sub">
             {adminOnly
               ? "Esta página é exclusiva do dono do Cobra Fácil."
-              : "Sua conta foi criada, mas o dono ainda precisa autorizar seu e-mail para você usar o Cobra Fácil."}
+              : "Assine o plano mensal para liberar acesso após o pagamento confirmado, ou peça uma autorização manual ao dono. Se houver um bloqueio, o dono precisa removê-lo."}
           </p>
           <p>{user.email}</p>
+          {!adminOnly && (
+            <Link to="/assinatura" className="btn primary">
+              Assinar por R$ 29,90/mês
+            </Link>
+          )}
           <button className="btn primary" onClick={() => void access.refetch()}>
             Verificar autorização
           </button>
@@ -128,6 +135,9 @@ export function AccessGate({
         <nav className="app-nav" aria-label="Sua conta">
           <Link to="/">← Página inicial</Link>
           <div className="acts">
+            <Link to="/assinatura" className="btn small">
+              Minha assinatura
+            </Link>
             {access.data.admin && (
               <Link to="/admin" className="btn small">
                 Autorizar pessoas
@@ -224,7 +234,7 @@ function Login({ initialError }: { initialError: string }) {
         });
         if (r.error) throw r.error;
         setMessage(
-          "Confira seu e-mail e confirme sua conta. Depois, entre aqui. O acesso depende da autorização do dono.",
+          "Confira seu e-mail e confirme sua conta. Depois, entre aqui. O pagamento confirmado ou a autorização manual do dono libera o acesso.",
         );
       } else {
         const r = await supabase.auth.signInWithPassword({ email, password });
@@ -367,8 +377,8 @@ function Login({ initialError }: { initialError: string }) {
           )}
         </div>
         <p className="fine">
-          O acesso é privado. Criar uma conta não libera o uso automaticamente: seu e-mail precisa
-          ser autorizado pelo dono.
+          O acesso é privado. Criar uma conta não basta: o pagamento confirmado ou uma autorização
+          manual libera o uso.
         </p>
       </section>
     </main>

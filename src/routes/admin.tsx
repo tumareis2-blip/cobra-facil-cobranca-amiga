@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
+import { BlockedPeople } from "@/components/cobra/blocks";
 import { AccessGate } from "@/components/cobra/access";
 import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/cobra";
@@ -70,7 +71,7 @@ function Authorization({ ownerEmail }: { ownerEmail: string }) {
     onSuccess: async (remove) => {
       setMessage(
         remove
-          ? "Acesso removido. Os dados dessa pessoa continuam privados e guardados."
+          ? "Autorização manual removida. Uma assinatura paga ainda pode liberar acesso; use Bloquear pessoas para impedir o uso."
           : "E-mail autorizado. Envie o link do app para essa pessoa criar sua conta.",
       );
       if (!remove) setEmail("");
@@ -123,6 +124,7 @@ function Authorization({ ownerEmail }: { ownerEmail: string }) {
           {message}
         </p>
       </section>
+      <BlockedPeople />
       <section className="card">
         <h2>Pessoas autorizadas</h2>
         <p className="sub">Dono: {ownerEmail}. Seu próprio acesso não pode ser removido aqui.</p>
